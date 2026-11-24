@@ -48,6 +48,7 @@ INSTALLED_APPS = [
     "crispy_bootstrap5",  # nuevo
     "cuentas",  # nuevo
     "paginas",  # nuevo
+    "articulos",  # nuevo
 ]
 
 MIDDLEWARE = [

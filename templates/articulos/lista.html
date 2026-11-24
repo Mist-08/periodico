@@ -1,0 +1,12 @@
+{% extends "base.html" %}
+
+{% block titulo %}Artículos{% endblock titulo %}
+
+{% block contenido %}
+  <h1 class="h3 mb-4">Artículos</h1>
+  {% for articulo in articulo_list %}
+    {% include "articulos/_tarjeta.html" %}
+  {% empty %}
+    <p>Todavía no hay artículos.</p>
+  {% endfor %}
+{% endblock contenido %}

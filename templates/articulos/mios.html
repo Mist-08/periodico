@@ -1,0 +1,15 @@
+{% extends "base.html" %}
+
+{% block titulo %}Mis artículos{% endblock titulo %}
+
+{% block contenido %}
+  <div class="d-flex justify-content-between align-items-center mb-4">
+    <h1 class="h3 mb-0">Mis artículos</h1>
+    <a class="btn btn-primary" href="{% url 'articulo_nuevo' %}">Escribir</a>
+  </div>
+  {% for articulo in articulo_list %}
+    {% include "articulos/_tarjeta.html" %}
+  {% empty %}
+    <p>Todavía no has escrito artículos.</p>
+  {% endfor %}
+{% endblock contenido %}
