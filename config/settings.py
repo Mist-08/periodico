@@ -151,7 +151,19 @@ LOGOUT_REDIRECT_URL = "inicio"  # nuevo
 PASSWORD_RESET_TIMEOUT = 3600  # nuevo (reto 2.16)
 
 # Correo
-EMAIL_BACKEND = "django.core.mail.backends.console.EmailBackend"  # nuevo
+EMAIL_BACKEND = env.str(
+    "EMAIL_BACKEND", default="django.core.mail.backends.console.EmailBackend"
+)  # nuevo
+EMAIL_HOST = env.str("EMAIL_HOST", default="")  # nuevo
+EMAIL_PORT = env.int("EMAIL_PORT", default=465)  # nuevo
+EMAIL_USE_SSL = env.bool("EMAIL_USE_SSL", default=True)  # nuevo
+EMAIL_HOST_USER = env.str("EMAIL_HOST_USER", default="")  # nuevo
+EMAIL_HOST_PASSWORD = env.str("EMAIL_HOST_PASSWORD", default="")  # nuevo
+EMAIL_TIMEOUT = 10  # nuevo
+DEFAULT_FROM_EMAIL = env.str(
+    "DEFAULT_FROM_EMAIL", default="Periódico <no-responder@localhost>"
+)  # nuevo
+SERVER_EMAIL = DEFAULT_FROM_EMAIL  # nuevo
 
 # Formularios con Bootstrap
 CRISPY_ALLOWED_TEMPLATE_PACKS = "bootstrap5"  # nuevo
