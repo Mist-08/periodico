@@ -1,4 +1,5 @@
 from django.contrib.auth.mixins import LoginRequiredMixin, UserPassesTestMixin
+from django.shortcuts import get_object_or_404
 from django.urls import reverse_lazy
 from django.views.generic import (
     CreateView,
@@ -8,7 +9,8 @@ from django.views.generic import (
     UpdateView,
 )
 
-from .models import Articulo
+from .forms import FormularioComentario
+from .models import Articulo, Comentario
 
 
 class VistaListaArticulos(ListView):
@@ -27,6 +29,48 @@ class VistaMisArticulos(LoginRequiredMixin, ListView):  # reto 2.18
 class VistaDetalleArticulo(DetailView):
     model = Articulo
     template_name = "articulos/detalle.html"
+
+    def get_context_data(self, **kwargs):
+        context = super().get_context_data(**kwargs)
+        context["form"] = FormularioComentario()
+        return context
+
+
+class VistaComentar(LoginRequiredMixin, CreateView):
+    model = Comentario
+    form_class = FormularioComentario
+    template_name = "articulos/detalle.html"
+    http_method_names = ["post"]
+
+    def setup(self, request, *args, **kwargs):
+        super().setup(request, *args, **kwargs)
+        self.articulo = get_object_or_404(Articulo, pk=kwargs["pk"])
+
+    def get_context_data(self, **kwargs):
+        context = super().get_context_data(**kwargs)
+        context["articulo"] = self.articulo
+        return context
+
+    def form_valid(self, form):
+        form.instance.articulo = self.articulo
+        form.instance.autor = self.request.user
+        return super().form_valid(form)
+
+    def get_success_url(self):  # reto 2.19: baja directo a los comentarios
+        return f"{self.articulo.get_absolute_url()}#comentarios"
+
+
+class VistaEliminarComentario(LoginRequiredMixin, UserPassesTestMixin, DeleteView):
+    """Reto 2.19: solo el autor de un comentario puede eliminarlo."""
+
+    model = Comentario
+    http_method_names = ["post"]
+
+    def test_func(self):
+        return self.get_object().autor == self.request.user
+
+    def get_success_url(self):
+        return f"{self.object.articulo.get_absolute_url()}#comentarios"
 
 
 class VistaCrearArticulo(LoginRequiredMixin, CreateView):

@@ -7,5 +7,8 @@
       Por {{ articulo.autor.username }} · {{ articulo.fecha|date:"j \d\e F \d\e Y"|lower }}
     </p>
     <p class="card-text">{{ articulo.cuerpo|truncatewords:30 }}</p>
+    {% with total=articulo.comentarios.count %}
+      <a class="card-link small" href="{{ articulo.get_absolute_url }}#comentarios">{{ total }} comentario{{ total|pluralize }}</a>
+    {% endwith %}
   </div>
 </div>
