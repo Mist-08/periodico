@@ -147,6 +147,12 @@ LOGIN_URL = "login"  # nuevo
 LOGIN_REDIRECT_URL = "inicio"  # nuevo
 LOGOUT_REDIRECT_URL = "inicio"  # nuevo
 
+# Los enlaces para reiniciar la contraseña caducan en una hora
+PASSWORD_RESET_TIMEOUT = 3600  # nuevo (reto 2.16)
+
+# Correo
+EMAIL_BACKEND = "django.core.mail.backends.console.EmailBackend"  # nuevo
+
 # Formularios con Bootstrap
 CRISPY_ALLOWED_TEMPLATE_PACKS = "bootstrap5"  # nuevo
 CRISPY_TEMPLATE_PACK = "bootstrap5"  # nuevo
