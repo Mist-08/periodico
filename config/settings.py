@@ -44,6 +44,8 @@ INSTALLED_APPS = [
     "django.contrib.sessions",
     "django.contrib.messages",
     "django.contrib.staticfiles",
+    "crispy_forms",  # nuevo
+    "crispy_bootstrap5",  # nuevo
     "cuentas",  # nuevo
     "paginas",  # nuevo
 ]
@@ -144,6 +146,10 @@ DEFAULT_AUTO_FIELD = "django.db.models.BigAutoField"
 LOGIN_URL = "login"  # nuevo
 LOGIN_REDIRECT_URL = "inicio"  # nuevo
 LOGOUT_REDIRECT_URL = "inicio"  # nuevo
+
+# Formularios con Bootstrap
+CRISPY_ALLOWED_TEMPLATE_PACKS = "bootstrap5"  # nuevo
+CRISPY_TEMPLATE_PACK = "bootstrap5"  # nuevo
 
 # Usuario personalizado
 AUTH_USER_MODEL = "cuentas.UsuarioPersonalizado"  # nuevo
